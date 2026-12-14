@@ -412,6 +412,27 @@ describe('LabelTemplatePickerModal', () => {
     expect(spoolListScroller!.className).not.toMatch(/min-h-\[\d/);
   });
 
+  // #3999: on phones the spool picker and the label settings are two rows of
+  // one grid. With min-h-0 at that width the picker's row collapsed to 0px and
+  // its content was drawn over the label settings. jsdom has no layout, so
+  // this checks the classes.
+  it('lets the spool picker shrink only in the two-column layout (#3999)', () => {
+    render(
+      <LabelTemplatePickerModal
+        isOpen={true}
+        onClose={vi.fn()}
+        availableSpools={SPOOLS}
+        initialSelectedIds={[1]}
+        spoolmanMode={false}
+      />,
+    );
+    const body = screen.getByTestId('label-template-picker-panel').querySelector('.md\\:grid-cols-2');
+    const picker = body!.firstElementChild;
+    expect(picker).toContainElement(screen.getByPlaceholderText(/Search/i));
+    expect(picker).toHaveClass('md:min-h-0');
+    expect(picker).not.toHaveClass('min-h-0');
+  });
+
   // #1410: an "ID | colour" sort toggle in the modal must flow through to the
   // PDF — the backend (labels.py) prints in the order it receives spool_ids,
   // so the modal's "submit in ID order" default was forcing every PDF to

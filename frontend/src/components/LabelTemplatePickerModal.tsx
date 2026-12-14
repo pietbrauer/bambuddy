@@ -1087,7 +1087,7 @@ export function LabelTemplatePickerModal({
               copiesAreValid={copies !== null}
             />
           ) : (
-            <div className="flex flex-col min-h-0 md:border-r border-bambu-dark-tertiary">
+            <div className="flex flex-col md:min-h-0 md:border-r border-bambu-dark-tertiary">
               {/* Search + material chips */}
               <div className="p-4 space-y-2 border-b border-bambu-dark-tertiary">
                 <div className="relative">
